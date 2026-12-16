@@ -242,10 +242,13 @@
       color: #fde68a;
     }
 
-    .shortcut-box {
+    .extra-tools {
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid #27272a;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .shortcut-btn {
@@ -278,30 +281,37 @@
       color: #fef3c7;
     }
 
-    .shortcut-note {
-      margin-top: 8px;
+    .guide-box {
       font-size: 12px;
-      line-height: 1.5;
-      color: #71717a;
+      line-height: 1.55;
+      color: #94a3b8;
       background-color: #09090b;
       border: 1px solid #27272a;
       border-radius: 10px;
       padding: 10px 12px;
     }
 
-    .shortcut-note summary {
+    .guide-box summary {
       cursor: pointer;
-      color: #a1a1aa;
+      color: #cbd5e1;
       font-weight: 600;
       list-style: none;
     }
 
-    .shortcut-note summary::-webkit-details-marker {
+    .guide-box summary::-webkit-details-marker {
       display: none;
     }
 
-    .shortcut-note p {
-      margin: 8px 0 0 0;
+    .guide-content {
+      margin-top: 8px;
+    }
+
+    .guide-content p {
+      margin: 6px 0;
+    }
+
+    .guide-content strong {
+      color: #f8fafc;
     }
 
     /* 進站公告彈窗樣式 */
@@ -546,17 +556,35 @@
 
     <div id="resultArea"></div>
 
-    <div class="shortcut-box">
-      <a class="shortcut-btn" id="shortcutBtn" href="shortcuts://run-shortcut?name=%E8%A8%AD%E7%9D%A1%E7%9C%A0%E9%AC%A7%E9%90%98" onclick="prepareShortcut(event)">
+    <div class="extra-tools">
+      <a class="shortcut-btn" id="shortcutBtn" href="shortcuts://run-shortcut?name=%E8%A8%AD%E7%9D%A1%E7%9C%A0%E9%AC%A7%E9%90%98" onclick="prepareShortcut()">
         ⏰ 開啟「設睡眠鬧鐘」捷徑
       </a>
-      <details class="shortcut-note">
+
+      <details class="guide-box">
+        <summary>📲 怎麼把這個計算器加到手機主畫面？（點我看教學）</summary>
+        <div class="guide-content">
+          <p><strong>🍎 iPhone（Safari）：</strong><br>
+          1. 用 Safari 打開本頁（建議不要在 LINE 內建瀏覽器）。<br>
+          2. 點下方或右上角的<strong>「分享」圖示（方框向上箭頭）</strong>。<br>
+          3. 往下滑點選<strong>「加入主畫面」</strong>→ 按右上角<strong>「新增」</strong>，桌面就會出現月亮圖示。</p>
+          <p><strong>🤖 Android（Chrome）：</strong><br>
+          1. 用 Chrome 打開本頁。<br>
+          2. 點右上角<strong>「⋮」選單</strong> → 選<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。<br>
+          3. 確認名稱後按<strong>「新增」</strong>即可。</p>
+          <p>💡 若原本桌面有舊的單字捷徑，先長按移除後再重新加入，封面就會更新成月亮圖示。</p>
+        </div>
+      </details>
+
+      <details class="guide-box">
         <summary>💡 怎麼連接 iPhone 捷徑自動設鬧鐘？（點我看說明）</summary>
-        <p>
-          1. 先點上方任一張時間卡片（會自動複製該時間，預設帶入黃金 5 週期時間）。<br>
-          2. 在 iPhone「捷徑」App 建立名稱為 <strong>設睡眠鬧鐘</strong> 的捷徑：加入「取得剪貼簿」→「建立鬧鐘」。<br>
-          3. 點擊上方藍色按鈕即可喚起捷徑自動建立鬧鐘。
-        </p>
+        <div class="guide-content">
+          <p>
+            1. 先點上方任一張時間卡片（會自動複製該時間，預設帶入黃金 5 週期時間）。<br>
+            2. 在 iPhone「捷徑」App 建立名稱為 <strong>設睡眠鬧鐘</strong> 的捷徑：加入「取得剪貼簿」→「建立鬧鐘」。<br>
+            3. 點擊上方藍色按鈕即可喚起捷徑自動建立鬧鐘。
+          </p>
+        </div>
       </details>
     </div>
   </div>
@@ -564,7 +592,6 @@
   <div class="toast" id="toast">已複製時間！</div>
 
   <script>
-    // 自動繪製手機桌面 App 封面圖示
     (function setCustomAppIcon() {
       const c = document.createElement("canvas");
       c.width = 512;
@@ -628,7 +655,6 @@
       modal.classList.remove("open");
     }
 
-    // 點擊彈窗黑色背景也可關閉
     document.getElementById("noticeModal").addEventListener("click", function (e) {
       if (e.target === this) {
         closeNoticeModal();
@@ -790,7 +816,6 @@
     updateClockAndAlarms(true);
     setInterval(() => updateClockAndAlarms(false), 1000);
 
-    // 進站時若未勾選「不再自動跳出」，自動顯示睡眠知識公告
     if (localStorage.getItem(STORAGE_HIDE_NOTICE_KEY) !== "true") {
       openNoticeModal();
     }
