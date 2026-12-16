@@ -7,37 +7,112 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>現在睡覺 · 90分鐘睡眠週期計算器</title>
   <style>
+    :root {
+      --clock-color: #38bdf8;
+      --accent-color: #10b981;
+      --accent-bg: #064e3b;
+      --accent-text: #a7f3d0;
+    }
+
+    /* 深夜護眼暖光模式變數 */
+    body.warm-mode {
+      --clock-color: #fb923c;
+      --accent-color: #f59e0b;
+      --accent-bg: #451a03;
+      --accent-text: #fde68a;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: #09090b;
       color: #f8fafc;
       display: flex;
       justify-content: center;
-      padding: 28px 16px;
+      padding: 24px 16px 40px 16px;
       margin: 0;
+      transition: color 0.25s ease;
     }
+
     .card {
       background-color: #18181b;
       border: 1px solid #27272a;
       width: 100%;
       max-width: 420px;
-      padding: 24px;
+      padding: 20px;
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
+
+    /* 頂部工具列：模式切換 + 護眼暖光鈕 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 4px;
+      flex: 1;
+    }
+
+    .mode-btn {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background-color: #27272a;
+      color: #f8fafc;
+    }
+
+    .warm-btn {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background-color: #09090b;
+      color: #d4d4d8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    body.warm-mode .warm-btn {
+      border-color: #f59e0b;
+      color: #fde68a;
+      background-color: #291505;
+    }
+
     .clock-box {
       text-align: center;
       background-color: #09090b;
       border: 1px solid #27272a;
       padding: 20px 16px;
       border-radius: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
+
     .sleep-illu {
       display: block;
       margin: 0 auto 8px auto;
       animation: floatSlow 4s ease-in-out infinite;
     }
+
     @keyframes floatSlow {
       0%, 100% {
         transform: translateY(0px);
@@ -46,33 +121,38 @@
         transform: translateY(-4px);
       }
     }
+
     .big-clock {
       font-size: 56px;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #38bdf8;
+      color: var(--clock-color);
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
+      transition: color 0.25s ease;
     }
+
     .big-clock .seconds {
       font-size: 28px;
       color: #64748b;
       font-weight: 600;
     }
+
     .sleep-hint {
       font-size: 13px;
       color: #94a3b8;
       margin-top: 8px;
     }
 
-    /* 新增：入睡緩衝時間切換區 */
+    /* 入睡緩衝時間切換區 */
     .buffer-box {
       background-color: #09090b;
       border: 1px solid #27272a;
       border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+
     .buffer-header {
       display: flex;
       justify-content: space-between;
@@ -81,11 +161,13 @@
       color: #a1a1aa;
       margin-bottom: 10px;
     }
+
     .buffer-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
+
     .pill-btn {
       padding: 10px 6px;
       border-radius: 10px;
@@ -97,20 +179,27 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .pill-btn:hover {
-      border-color: #3f3f46;
-    }
+
     .pill-btn.active {
-      background-color: #064e3b;
-      border-color: #10b981;
-      color: #a7f3d0;
+      background-color: var(--accent-bg);
+      border-color: var(--accent-color);
+      color: var(--accent-text);
     }
 
-    .result-title {
-      font-size: 14px;
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
       color: #94a3b8;
       margin-bottom: 12px;
     }
+
+    .copy-tip {
+      font-size: 12px;
+      color: #71717a;
+    }
+
     .time-item {
       display: flex;
       justify-content: space-between;
@@ -120,25 +209,79 @@
       padding: 14px 16px;
       border-radius: 12px;
       margin-bottom: 10px;
-      border-left: 4px solid #10b981;
+      border-left: 4px solid var(--accent-color);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
+
+    .time-item:active {
+      transform: scale(0.98);
+    }
+
+    /* 黃金推薦 5 週期高亮 */
+    .time-item.recommended {
+      border-left-color: #fbbf24;
+      background-color: #121215;
+    }
+
     .time-text {
       font-size: 24px;
       font-weight: bold;
       font-variant-numeric: tabular-nums;
     }
+
     .badge {
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 6px;
-      background-color: #064e3b;
-      color: #a7f3d0;
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+    }
+
+    .time-item.recommended .badge {
+      background-color: #422006;
+      color: #fde68a;
+    }
+
+    /* 底部複製成功浮動提示 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #27272a;
+      color: #f8fafc;
+      border: 1px solid #3f3f46;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
 
   <div class="card">
+    <!-- 頂部：睡眠模式切換 + 護眼暖光 -->
+    <div class="top-bar">
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeNightBtn" onclick="setSleepMode('night')">🌙 夜間睡眠</button>
+        <button type="button" class="mode-btn" id="modeNapBtn" onclick="setSleepMode('nap')">☀️ 午休小睡</button>
+      </div>
+      <button type="button" class="warm-btn" id="warmToggleBtn" onclick="toggleWarmMode()">🕯️ 護眼暖光</button>
+    </div>
+
     <div class="clock-box">
       <svg class="sleep-illu" viewBox="0 0 120 56" width="120" height="56" aria-hidden="true">
         <circle cx="24" cy="18" r="2.2" fill="#fde68a" />
@@ -153,7 +296,7 @@
       <div class="sleep-hint" id="sleepHint">現在躺平 · 預計 --:-- 入睡</div>
     </div>
 
-    <!-- 新增：入睡緩衝切換按鈕 -->
+    <!-- 入睡緩衝切換按鈕 -->
     <div class="buffer-box">
       <div class="buffer-header">
         <span>入睡緩衝時間</span>
@@ -169,14 +312,19 @@
     <div id="resultArea"></div>
   </div>
 
+  <!-- 複製成功提示 -->
+  <div class="toast" id="toast">已複製時間！</div>
+
   <script>
     const CYCLE_MINUTES = 90;
-    const STORAGE_KEY = "sleep_cycle_fall_asleep_minutes";
+    const STORAGE_BUFFER_KEY = "sleep_cycle_fall_asleep_minutes";
+    const STORAGE_WARM_KEY = "sleep_cycle_warm_mode";
 
-    // 從 localStorage 讀取上次選的入睡分鐘數，沒有的話預設 15 分鐘
-    let fallAsleepMinutes = Number(localStorage.getItem(STORAGE_KEY)) || 15;
+    let fallAsleepMinutes = Number(localStorage.getItem(STORAGE_BUFFER_KEY)) || 15;
+    let isWarmMode = localStorage.getItem(STORAGE_WARM_KEY) === "true";
+    let sleepMode = "night"; // 'night' 或 'nap'
     let lastMinute = -1;
-    let lastBuffer = -1;
+    let toastTimer = null;
 
     function formatTime(totalMinutes) {
       const normalized = ((totalMinutes % 1440) + 1440) % 1440;
@@ -187,27 +335,57 @@
 
     function getCycleLabel(cycles) {
       if (cycles === 6) return "6 週期 (9小時) · 睡飽飽";
-      if (cycles === 5) return "5 週期 (7.5小時) · 精神最好";
+      if (cycles === 5) return "★ 5 週期 (7.5小時) · 精神最好";
       if (cycles === 4) return "4 週期 (6小時) · 基本夠用";
       return "3 週期 (4.5小時) · 緊急短睡";
     }
 
-    // 更新按鈕高亮狀態與右上角分鐘數文字
     function syncBufferUI() {
       document.getElementById("bufferValueText").textContent = `${fallAsleepMinutes} 分鐘`;
-      const buttons = document.querySelectorAll(".pill-btn");
-      buttons.forEach((btn) => {
-        const mins = Number(btn.dataset.minutes);
-        btn.classList.toggle("active", mins === fallAsleepMinutes);
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.minutes) === fallAsleepMinutes);
       });
     }
 
-    // 使用者點選入睡分鐘數時觸發
+    function syncWarmUI() {
+      document.body.classList.toggle("warm-mode", isWarmMode);
+      document.getElementById("warmToggleBtn").textContent = isWarmMode ? "❄️ 恢復冷光" : "🕯️ 護眼暖光";
+    }
+
+    function toggleWarmMode() {
+      isWarmMode = !isWarmMode;
+      localStorage.setItem(STORAGE_WARM_KEY, String(isWarmMode));
+      syncWarmUI();
+    }
+
+    function setSleepMode(mode) {
+      sleepMode = mode;
+      document.getElementById("modeNightBtn").classList.toggle("active", mode === "night");
+      document.getElementById("modeNapBtn").classList.toggle("active", mode === "nap");
+      updateClockAndAlarms(true);
+    }
+
     function setFallAsleep(minutes) {
       fallAsleepMinutes = minutes;
-      localStorage.setItem(STORAGE_KEY, String(minutes));
+      localStorage.setItem(STORAGE_BUFFER_KEY, String(minutes));
       syncBufferUI();
-      updateClockAndAlarms(true); // 強制立刻重算鬧鐘卡片
+      updateClockAndAlarms(true);
+    }
+
+    function copyAlarmTime(timeStr) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(timeStr).catch(() => {});
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate(25);
+      }
+      const toast = document.getElementById("toast");
+      toast.textContent = `已複製鬧鐘時間 ${timeStr}`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
     }
 
     function updateClockAndAlarms(forceAlarmUpdate = false) {
@@ -219,31 +397,53 @@
       document.getElementById("bigClock").innerHTML =
         `${hh}:${mm}<span class="seconds">:${ss}</span>`;
 
-      const minuteChanged = now.getMinutes() !== lastMinute;
-      const bufferChanged = fallAsleepMinutes !== lastBuffer;
-
-      if (minuteChanged || bufferChanged || forceAlarmUpdate) {
+      if (now.getMinutes() !== lastMinute || forceAlarmUpdate) {
         lastMinute = now.getMinutes();
-        lastBuffer = fallAsleepMinutes;
         const nowTotal = now.getHours() * 60 + now.getMinutes();
 
         document.getElementById("sleepHint").textContent =
           `現在躺平（+${fallAsleepMinutes}分）· 預計 ${formatTime(nowTotal + fallAsleepMinutes)} 入睡`;
 
-        let html = `<div class="result-title">建議設定以下時間的鬧鐘：</div>`;
-        for (let cycles of [3, 4, 5, 6]) {
-          const alarmTotal = nowTotal + fallAsleepMinutes + cycles * CYCLE_MINUTES;
-          html += `
-            <div class="time-item">
-              <span class="time-text">${formatTime(alarmTotal)}</span>
-              <span class="badge">${getCycleLabel(cycles)}</span>
-            </div>
-          `;
+        let html = `
+          <div class="result-header">
+            <span>建議設定以下時間的鬧鐘：</span>
+            <span class="copy-tip">點擊卡片可複製</span>
+          </div>
+        `;
+
+        if (sleepMode === "night") {
+          for (let cycles of [3, 4, 5, 6]) {
+            const alarmStr = formatTime(nowTotal + fallAsleepMinutes + cycles * CYCLE_MINUTES);
+            const recClass = cycles === 5 ? " recommended" : "";
+            html += `
+              <div class="time-item${recClass}" onclick="copyAlarmTime('${alarmStr}')">
+                <span class="time-text">${alarmStr}</span>
+                <span class="badge">${getCycleLabel(cycles)}</span>
+              </div>
+            `;
+          }
+        } else {
+          const napOptions = [
+            { mins: 20, label: "20 分鐘 · 快速充電不頭昏", rec: true },
+            { mins: 90, label: "90 分鐘 · 完整午睡 1 週期", rec: false }
+          ];
+          for (let item of napOptions) {
+            const alarmStr = formatTime(nowTotal + fallAsleepMinutes + item.mins);
+            const recClass = item.rec ? " recommended" : "";
+            html += `
+              <div class="time-item${recClass}" onclick="copyAlarmTime('${alarmStr}')">
+                <span class="time-text">${alarmStr}</span>
+                <span class="badge">${item.label}</span>
+              </div>
+            `;
+          }
         }
+
         document.getElementById("resultArea").innerHTML = html;
       }
     }
 
+    syncWarmUI();
     syncBufferUI();
     updateClockAndAlarms(true);
     setInterval(() => updateClockAndAlarms(false), 1000);
