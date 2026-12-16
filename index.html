@@ -840,6 +840,37 @@
     if (localStorage.getItem(STORAGE_HIDE_NOTICE_KEY) !== "true") {
       openNoticeModal();
     }
+    const APP_VERSION = "v12";
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE_NAME = "sleep-cycle-${APP_VERSION}";
+        self.addEventListener("install", (e) => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./"])));
+        });
+        self.addEventListener("activate", (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener("fetch", (e) => {
+          if (e.request.mode === "navigate") {
+            e.respondWith(
+              fetch(e.request).then((res) => {
+                const copy = res.clone();
+                caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+                return res;
+              }).catch(() => caches.match("./"))
+            );
+          }
+        });
+      `;
+      const blob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
   </script>
 
 </body>
