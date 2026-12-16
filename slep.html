@@ -79,6 +79,20 @@
       background-color: #064e3b;
       color: #a7f3d0;
     }
+    .sleep-illu {
+  display: block;
+  margin: 0 auto 6px auto;
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
   </style>
 </head>
 <body>
@@ -86,6 +100,18 @@
   <div class="card">
     <!-- 2. 大型數字時鐘顯示區 -->
     <div class="clock-box">
+      <!-- 睡前小插畫：月亮與星星 -->
+<svg class="sleep-illu" viewBox="0 0 120 56" width="120" height="56" aria-hidden="true">
+  <!-- 星星 -->
+  <circle cx="24" cy="18" r="2.2" fill="#fde68a" />
+  <circle cx="94" cy="15" r="1.8" fill="#93c5fd" />
+  <circle cx="88" cy="38" r="2.5" fill="#fde68a" />
+  <!-- 月亮（用兩個圓相減的造型畫出彎月） -->
+  <path
+    d="M64 10 A18 18 0 1 0 78 39 A14 14 0 1 1 64 10 Z"
+    fill="#fbbf24"
+  />
+</svg>
       <div class="big-clock" id="bigClock">00:00<span class="seconds">:00</span></div>
       <div class="sleep-hint" id="sleepHint">預計 --:-- 入睡</div>
     </div>
