@@ -97,13 +97,42 @@
       background-color: #291505;
     }
 
+    /* 時間黑框加上相對定位，方便放右上角教學小點 */
     .clock-box {
+      position: relative;
       text-align: center;
       background-color: #09090b;
       border: 1px solid #27272a;
       padding: 20px 16px;
       border-radius: 16px;
       margin-bottom: 16px;
+    }
+
+    .clock-help-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid #3f3f46;
+      background-color: #18181b;
+      color: #a1a1aa;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .clock-help-dot:hover,
+    .clock-help-dot:active {
+      color: #f8fafc;
+      border-color: var(--clock-color);
+      background-color: #27272a;
     }
 
     .sleep-illu {
@@ -242,13 +271,10 @@
       color: #fde68a;
     }
 
-    .extra-tools {
-      margin-top: 16px;
+    .shortcut-box {
+      margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid #27272a;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .shortcut-btn {
@@ -281,40 +307,7 @@
       color: #fef3c7;
     }
 
-    .guide-box {
-      font-size: 12px;
-      line-height: 1.55;
-      color: #94a3b8;
-      background-color: #09090b;
-      border: 1px solid #27272a;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .guide-box summary {
-      cursor: pointer;
-      color: #cbd5e1;
-      font-weight: 600;
-      list-style: none;
-    }
-
-    .guide-box summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .guide-content {
-      margin-top: 8px;
-    }
-
-    .guide-content p {
-      margin: 6px 0;
-    }
-
-    .guide-content strong {
-      color: #f8fafc;
-    }
-
-    /* 進站公告彈窗樣式 */
+    /* 共用彈窗樣式（睡眠知識公告 + 教學中心） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -388,6 +381,10 @@
       margin: 0 0 6px 0;
       font-size: 14px;
       color: #38bdf8;
+    }
+
+    .modal-section p {
+      margin: 0;
     }
 
     .compare-grid {
@@ -491,7 +488,9 @@
 
       <div class="modal-section">
         <h4>🔄 什麼是 90 分鐘睡眠週期？</h4>
-        人類睡著後並不是一路睡到底，而是由<strong>「淺層睡眠 → 深層睡眠 → 快速動眼期（REM）」</strong>不斷循環，完整走完一輪平均約 <strong>90 分鐘</strong>（4～6 個週期約 6～9 小時）。抓準週期結束的時間點醒來，最符合生理節奏。
+        <p>
+          人類睡著後並不是一路睡到底，而是由<strong>「淺層睡眠 → 深層睡眠 → 快速動眼期（REM）」</strong>不斷循環，完整走完一輪平均約 <strong>90 分鐘</strong>（4～6 個週期約 6～9 小時）。抓準週期結束的時間點醒來，最符合生理節奏。
+        </p>
       </div>
 
       <div class="modal-section">
@@ -518,6 +517,43 @@
     </div>
   </div>
 
+  <!-- 時間黑框右上角小點：集中所有使用與安裝教學 -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <span class="modal-tag">📌 使用與設定教學</span>
+      <h3 class="modal-title" id="guideTitle">快速操作指南</h3>
+
+      <div class="modal-section">
+        <h4>📲 加入手機主畫面（像 App 一樣點開）</h4>
+        <p>
+          <strong>iPhone（Safari）：</strong>用 Safari 開啟本頁 → 點下方或右上角「分享」圖示 → 選「加入主畫面」→ 按「新增」。<br>
+          <strong>Android（Chrome）：</strong>點右上角「⋮」選單 → 選「加到主畫面」或「安裝應用程式」。<br>
+          <strong>更新封面：</strong>若桌面有舊捷徑，先長按移除後再重新加入，就會顯示月亮圖示。
+        </p>
+      </div>
+
+      <div class="modal-section">
+        <h4>⏰ 連接 iPhone「設睡眠鬧鐘」捷徑</h4>
+        <p>
+          1. 點上方任一張時間卡片（會自動複製該時間，預設帶入黃金 5 週期時間）。<br>
+          2. 在 iPhone「捷徑」App 建立名稱為 <strong>設睡眠鬧鐘</strong> 的捷徑：加入「取得剪貼簿」→「建立鬧鐘」。<br>
+          3. 點擊下方藍色捷徑按鈕即可喚起捷徑自動建立鬧鐘。
+        </p>
+      </div>
+
+      <div class="modal-section">
+        <h4>💡 夜間 / 午休與護眼暖光</h4>
+        <p>
+          白天短補眠可切到「☀️ 午休」算 20 分鐘或 90 分鐘；半夜關燈怕藍光刺眼，可按頂部「🕯️ 暖光」切換成較溫和的色調。
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-close-btn" onclick="closeGuideModal()">關閉教學</button>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="top-bar">
       <div class="mode-switch">
@@ -529,6 +565,7 @@
     </div>
 
     <div class="clock-box">
+      <button type="button" class="clock-help-dot" onclick="openGuideModal()" title="查看所有教學" aria-label="查看所有教學">?</button>
       <svg class="sleep-illu" viewBox="0 0 120 56" width="120" height="56" aria-hidden="true">
         <circle cx="24" cy="18" r="2.2" fill="#fde68a" />
         <circle cx="94" cy="15" r="1.8" fill="#93c5fd" />
@@ -556,36 +593,10 @@
 
     <div id="resultArea"></div>
 
-    <div class="extra-tools">
+    <div class="shortcut-box">
       <a class="shortcut-btn" id="shortcutBtn" href="shortcuts://run-shortcut?name=%E8%A8%AD%E7%9D%A1%E7%9C%A0%E9%AC%A7%E9%90%98" onclick="prepareShortcut()">
         ⏰ 開啟「設睡眠鬧鐘」捷徑
       </a>
-
-      <details class="guide-box">
-        <summary>📲 怎麼把這個計算器加到手機主畫面？（點我看教學）</summary>
-        <div class="guide-content">
-          <p><strong>🍎 iPhone（Safari）：</strong><br>
-          1. 用 Safari 打開本頁（建議不要在 LINE 內建瀏覽器）。<br>
-          2. 點下方或右上角的<strong>「分享」圖示（方框向上箭頭）</strong>。<br>
-          3. 往下滑點選<strong>「加入主畫面」</strong>→ 按右上角<strong>「新增」</strong>，桌面就會出現月亮圖示。</p>
-          <p><strong>🤖 Android（Chrome）：</strong><br>
-          1. 用 Chrome 打開本頁。<br>
-          2. 點右上角<strong>「⋮」選單</strong> → 選<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。<br>
-          3. 確認名稱後按<strong>「新增」</strong>即可。</p>
-          <p>💡 若原本桌面有舊的單字捷徑，先長按移除後再重新加入，封面就會更新成月亮圖示。</p>
-        </div>
-      </details>
-
-      <details class="guide-box">
-        <summary>💡 怎麼連接 iPhone 捷徑自動設鬧鐘？（點我看說明）</summary>
-        <div class="guide-content">
-          <p>
-            1. 先點上方任一張時間卡片（會自動複製該時間，預設帶入黃金 5 週期時間）。<br>
-            2. 在 iPhone「捷徑」App 建立名稱為 <strong>設睡眠鬧鐘</strong> 的捷徑：加入「取得剪貼簿」→「建立鬧鐘」。<br>
-            3. 點擊上方藍色按鈕即可喚起捷徑自動建立鬧鐘。
-          </p>
-        </div>
-      </details>
     </div>
   </div>
 
@@ -655,10 +666,20 @@
       modal.classList.remove("open");
     }
 
+    function openGuideModal() {
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    function closeGuideModal() {
+      document.getElementById("guideModal").classList.remove("open");
+    }
+
     document.getElementById("noticeModal").addEventListener("click", function (e) {
-      if (e.target === this) {
-        closeNoticeModal();
-      }
+      if (e.target === this) closeNoticeModal();
+    });
+
+    document.getElementById("guideModal").addEventListener("click", function (e) {
+      if (e.target === this) closeGuideModal();
     });
 
     function formatTime(totalMinutes) {
