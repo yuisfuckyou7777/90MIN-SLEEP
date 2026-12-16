@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>現在睡覺 · 90分鐘睡眠週期計算器</title>
+  <link rel="apple-touch-icon" id="appIconLink" href="" />
   <style>
     :root {
       --clock-color: #38bdf8;
@@ -316,6 +317,38 @@
   <div class="toast" id="toast">已複製時間！</div>
 
   <script>
+    (function setCustomAppIcon() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+
+      // 深色夜空背景
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#09090b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // 星星點綴
+      ctx.fillStyle = "#fde68a";
+      [[140, 150, 7], [375, 145, 6], [355, 290, 8]].forEach(([x, y, r]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 金黃色彎月
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.arc(265, 255, 115, 0.2 * Math.PI, 1.8 * Math.PI);
+      ctx.arc(310, 225, 95, 1.65 * Math.PI, 0.35 * Math.PI, true);
+      ctx.closePath();
+      ctx.fill();
+
+      const iconLink = document.getElementById("appIconLink");
+      if (iconLink) iconLink.href = c.toDataURL("image/png");
+    })();
     const CYCLE_MINUTES = 90;
     const STORAGE_BUFFER_KEY = "sleep_cycle_fall_asleep_minutes";
     const STORAGE_WARM_KEY = "sleep_cycle_warm_mode";
